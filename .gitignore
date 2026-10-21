@@ -1,0 +1,8 @@
+mailchimp_api_key.json
+*service-account*.json
+*_key.json
+*.pem
+__pycache__/
+work/
+sources/
+*.skill

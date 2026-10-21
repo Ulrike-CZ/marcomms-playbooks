@@ -1,0 +1,5 @@
+Year,Date,Medium,Headline,Sentiment,Link,Notes,Reach
+2027,15.01.2027,Example Outlet,Example headline,Positive,https://example.com/article,"Article on website; reach = Similarweb avg. monthly visits Oct–Dec 2026",125000
+2027,20.01.2027,Example Portal (section),Example headline,Neutral,https://portal.example.com/section/article,"Section of a very large domain: 1% of portal.example.com monthly visits",73000
+2027,28.01.2027,Partner X (news post),Example headline,Positive,https://partner.example.com/news,"Partner news post counts as publication",6649
+,,,,,,TOTAL 2027 → =SUMPRODUCT(IFERROR(VALUE(H2:H4);0)),

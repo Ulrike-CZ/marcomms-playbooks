@@ -1,0 +1,544 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Marketing Pulse</title>
+<style>
+  :root{
+    --surface:#F8F8FD; --surface-card:#FFFFFF; --surface-tile:#FCFCFF;
+    --text-primary:#263240; --text-secondary:#6C7889; --text-muted:#A8B0BD; --text-inverse:#FFFFFF;
+    --brand-primary:#1F6F78; --brand-primary-strong:#175A62; --brand-accent:#D08A2E;
+    --border:#E4E9F1; --shadow: 0 1px 2px rgba(38,50,64,.06), 0 8px 24px rgba(38,50,64,.05);
+    --status-good:#157F5F; --status-warning:#92600A; --status-info:#3B4F8A;
+    --chart-track:#E3EEF0;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --surface:#20293480; --surface:#1D2530; --surface-card:#263240; --surface-tile:#2C3846;
+      --text-primary:#FFFFFF; --text-secondary:#B9C1CC; --text-muted:#8791A0; --text-inverse:#263240;
+      --brand-primary:#5FB8C1; --brand-primary-strong:#7FCBD2; --brand-accent:#E8B060;
+      --border:#3A4756; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+      --status-good:#4ADFB0; --status-warning:#E8B33D; --status-info:#8FA6F5;
+      --chart-track:#33405038;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --surface:#1D2530; --surface-card:#263240; --surface-tile:#2C3846;
+    --text-primary:#FFFFFF; --text-secondary:#B9C1CC; --text-muted:#8791A0; --text-inverse:#263240;
+    --brand-primary:#5FB8C1; --brand-primary-strong:#7FCBD2; --brand-accent:#E8B060;
+    --border:#3A4756; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    --status-good:#4ADFB0; --status-warning:#E8B33D; --status-info:#8FA6F5;
+    --chart-track:#33405038;
+    color-scheme: dark;
+  }
+
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap');
+
+  * { box-sizing: border-box; }
+  body{
+    background: var(--surface);
+    color: var(--text-primary);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight: 500;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px));
+    padding-block: 32px 64px;
+  }
+  .wrap{ max-width: 1080px; margin: 0 auto; display:flex; flex-direction:column; gap:28px; }
+
+  header{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+  .titleblock h1{ font-size:32px; line-height:40px; font-weight:700; margin:0 0 4px; }
+  .titleblock p{ margin:0; font-size:14px; line-height:22px; letter-spacing:-.14px; color:var(--text-secondary); }
+  .logo{ flex-shrink:0; }
+  .logo-dark{ display:none; }
+  :root[data-theme="dark"] .logo-light{ display:none; }
+  :root[data-theme="dark"] .logo-dark{ display:block; }
+  :root[data-theme="light"] .logo-light{ display:block; }
+  :root[data-theme="light"] .logo-dark{ display:none; }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .logo-light{ display:none; }
+    :root:not([data-theme="light"]) .logo-dark{ display:block; }
+  }
+
+  .note{
+    background: var(--surface-tile); border:1px solid var(--border); border-radius:12px;
+    padding:14px 16px; font-size:14px; line-height:22px; letter-spacing:-.14px; color:var(--text-secondary);
+  }
+  .note b{ color:var(--text-primary); font-weight:600; }
+
+  .toolbar{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .years{ display:inline-flex; background:var(--surface-tile); border:1px solid var(--border); border-radius:999px; padding:4px; gap:2px; }
+  .years button{
+    font-family:inherit; font-size:14px; font-weight:600; letter-spacing:-.14px; color:var(--text-secondary);
+    background:transparent; border:none; padding:8px 16px; border-radius:999px; cursor:pointer;
+  }
+  .years button[aria-pressed="true"]{ background:var(--brand-primary); color:#fff; }
+  .asof{ font-size:12px; color:var(--text-muted); }
+
+  h2.section{ font-size:20px; line-height:28px; font-weight:600; letter-spacing:-.4px; margin:0 0 4px; }
+  .section-sub{ font-size:14px; color:var(--text-secondary); margin:0 0 4px; }
+
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:14px; }
+
+  .tile{
+    background:var(--surface-card); border:1px solid var(--border); border-radius:14px;
+    padding:18px 18px 16px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:8px; min-height:150px;
+  }
+  .tile .cat{ font-size:10px; font-weight:600; letter-spacing:.1px; text-transform:uppercase; color:var(--text-muted); }
+  .tile .label{ font-size:14px; font-weight:600; letter-spacing:-.14px; color:var(--text-primary); }
+  .tile .value{ font-size:32px; line-height:38px; font-weight:700; font-variant-numeric:tabular-nums; margin-top:2px; }
+  .tile .delta{ font-size:13px; font-weight:600; display:inline-flex; align-items:center; gap:4px; width:fit-content; }
+  .tile .delta.up{ color:var(--status-good); }
+  .tile .delta.new{ color:var(--status-info); }
+  .tile .delta.down{ color:var(--status-warning); }
+  .tile .secondary{ font-size:13px; color:var(--text-secondary); margin-top:auto; padding-top:6px; border-top:1px solid var(--border); }
+  .tile .foot{ font-size:11px; color:var(--text-muted); }
+
+  .info{ display:flex; gap:10px; align-items:flex-start; background:var(--surface-tile); border:1px solid var(--border); border-radius:10px; padding:12px 14px; font-size:13px; line-height:20px; color:var(--text-secondary); }
+  .info .i{ flex-shrink:0; width:18px; height:18px; margin-top:1px; border-radius:50%; border:1.5px solid var(--status-info); color:var(--status-info); font:700 11px/15px Inter, -apple-system, sans-serif; font-style:normal; text-align:center; }
+  .info p{ margin:0; }
+  .info p + p{ margin-top:6px; }
+  .info b{ color:var(--text-primary); font-weight:600; }
+  .info code{ font-size:12px; }
+
+  .srcbars{ display:flex; flex-direction:column; gap:7px; }
+  .srcbars .cap{ font-size:10px; font-weight:600; letter-spacing:.1px; text-transform:uppercase; color:var(--text-muted); }
+  .srcbar .row{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:12px; line-height:16px; color:var(--text-secondary); }
+  .srcbar .row .n{ min-width:0; overflow-wrap:anywhere; }
+  .srcbar .row b{ color:var(--text-primary); font-weight:600; font-variant-numeric:tabular-nums; flex-shrink:0; }
+  .srcbar .track{ height:6px; border-radius:3px; background:var(--chart-track); overflow:hidden; margin-top:3px; }
+  .srcbar .track > span{ display:block; height:100%; min-width:2px; background:var(--brand-primary); border-radius:3px; }
+
+  .tile.empty{ justify-content:center; align-items:flex-start; border-style:dashed; background:transparent; box-shadow:none; }
+  .tile.empty .value{ font-size:16px; color:var(--text-muted); font-weight:600; }
+
+  .bar{ height:8px; border-radius:999px; background:var(--chart-track); overflow:hidden; margin-top:2px; }
+  .bar > span{ display:block; height:100%; background:var(--brand-primary); border-radius:999px; }
+
+  details.detail{ background:var(--surface-card); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow); overflow:hidden; }
+  details.detail > summary{
+    list-style:none; cursor:pointer; padding:16px 18px; display:flex; align-items:center; justify-content:space-between;
+    font-size:16px; font-weight:600;
+  }
+  details.detail > summary::-webkit-details-marker{ display:none; }
+  details.detail > summary .chev{ color:var(--text-muted); transition:transform .15s ease; }
+  details.detail[open] > summary .chev{ transform:rotate(90deg); }
+  .detail-body{ padding:0 18px 20px; display:flex; flex-direction:column; gap:22px; }
+
+  .hbars{ display:flex; flex-direction:column; gap:12px; }
+  .hbar-row{ display:grid; grid-template-columns:190px 1fr 90px; align-items:center; gap:10px; }
+  .hbar-row .name{ font-size:13px; color:var(--text-secondary); }
+  .hbar-track{ height:14px; border-radius:6px; background:var(--chart-track); overflow:hidden; }
+  .hbar-track > span{ display:block; height:100%; background:var(--brand-primary); border-radius:6px; }
+  .hbar-row .amt{ font-size:13px; font-weight:600; text-align:right; font-variant-numeric:tabular-nums; }
+
+  .legend{ display:flex; gap:16px; align-items:center; font-size:12px; color:var(--text-secondary); }
+  .legend .key{ display:inline-flex; align-items:center; gap:6px; }
+  .legend .swatch{ width:10px; height:10px; border-radius:3px; display:inline-block; }
+  .legend .swatch.plan{ background:var(--brand-primary); opacity:.35; }
+  .legend .swatch.actual{ background:var(--brand-primary); }
+  .legend .swatch.over{ background:var(--status-warning); }
+
+  .pairs{ display:flex; flex-direction:column; gap:14px; }
+  .pair-row{ display:grid; grid-template-columns:200px 1fr 150px; align-items:center; gap:10px; }
+  .pair-row .name{ font-size:13px; color:var(--text-secondary); }
+  .pair-bars{ display:flex; flex-direction:column; gap:3px; }
+  .pair-track{ height:8px; border-radius:4px; background:var(--chart-track); overflow:hidden; }
+  .pair-track > span{ display:block; height:100%; border-radius:4px; }
+  .pair-track.plan > span{ background:var(--brand-primary); opacity:.35; }
+  .pair-track.actual > span{ background:var(--brand-primary); }
+  .pair-track.actual.over > span{ background:var(--status-warning); }
+  .pair-row .amt{ font-size:12px; font-weight:600; text-align:right; font-variant-numeric:tabular-nums; color:var(--text-secondary); }
+  .pair-row .amt b{ color:var(--text-primary); font-weight:700; }
+  .pair-row .amt.over b{ color:var(--status-warning); }
+
+  table.cmp{ width:100%; border-collapse:collapse; font-size:14px; }
+  table.cmp th, table.cmp td{ text-align:left; padding:8px 6px; border-bottom:1px solid var(--border); font-variant-numeric:tabular-nums; }
+  table.cmp th{ color:var(--text-muted); font-size:11px; text-transform:uppercase; font-weight:600; letter-spacing:.1px; }
+  table.cmp td.num{ text-align:right; }
+
+  .proxy-list{ display:flex; flex-direction:column; gap:10px; }
+  .proxy{ display:flex; align-items:center; gap:12px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; }
+  .proxy .dot{ width:8px; height:8px; border-radius:50%; background:var(--status-warning); flex-shrink:0; }
+  .proxy .txt strong{ display:block; font-size:13px; }
+  .proxy .txt span{ font-size:12px; color:var(--text-secondary); }
+
+  .tag{ display:inline-block; font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.1px; padding:3px 9px; border-radius:999px; border:1px solid currentColor; white-space:nowrap; }
+  .tag-confirmed{ color:var(--status-good); }
+  .tag-est{ color:var(--status-warning); }
+  .tag-na{ color:var(--text-muted); border-color:var(--border); }
+
+  .callout{ background:var(--surface-tile); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+  .callout .kicker{ font-size:12px; color:var(--text-secondary); margin-bottom:4px; }
+  .callout .big{ font-size:28px; font-weight:700; line-height:1.2; }
+  .callout .big .up{ font-size:14px; font-weight:600; color:var(--status-good); margin-left:6px; }
+  .callout .fine{ font-size:12px; color:var(--text-muted); margin-top:4px; }
+
+  @media (max-width: 560px){
+    .hbar-row{ grid-template-columns:1fr; gap:4px; }
+    .hbar-row .amt{ text-align:left; }
+    .pair-row{ grid-template-columns:1fr; gap:4px; }
+    .pair-row .amt{ text-align:left; }
+  }
+</style>
+
+
+<div class="wrap">
+  <header>
+    <div class="titleblock">
+      <h1>Marketing Pulse</h1>
+      <p>Company name &middot; Marketing &amp; Communications</p>
+    </div>
+    <div class="logo"><!-- Put the company logo SVG here (light + dark variant, see .logo-light / .logo-dark CSS) --></div>
+  </header>
+
+  <div class="toolbar">
+    <div class="years" id="years" role="group" aria-label="Time range">
+      <button data-year="2026" aria-pressed="false">2026</button>
+      <button data-year="2027" aria-pressed="true">2027 (YTD)</button>
+    </div>
+    <!-- Bump this date AND the footer date by hand on every data refresh. Never use a live JS date. -->
+    <div class="asof">As of: Jan 1, 2027 &middot; all 2027 values shown YTD</div>
+  </div>
+
+  <section>
+    <h2 class="section">Executive KPIs</h2>
+    <div class="grid" id="tiles"></div>
+  </section>
+
+  <section style="display:flex; flex-direction:column; gap:12px;">
+    <h2 class="section">Details</h2>
+    <!-- Details follow the tile order and are collapsed by default. Methodology goes in .info boxes here, not in tile footers. -->
+
+    <details class="detail">
+      <summary>PR reach &mdash; highlights <span class="chev">&#9656;</span></summary>
+      <div class="detail-body">
+        <div class="info"><i class="i" aria-hidden="true">i</i><div><p><b>How reach is counted:</b> each clipping gets the outlet's average monthly visits (or print circulation), not the views of the individual article. Articles in one section of a very large domain count 1% of that domain's monthly visits.</p></div></div>
+        <table class="cmp">
+          <thead><tr><th>Outlet</th><th>Date</th><th class="num">Reach</th></tr></thead>
+          <tbody>
+            <tr><td>Example outlet A</td><td>Mar 3</td><td class="num">1.2M</td></tr>
+            <tr><td>Example outlet B</td><td>May 12</td><td class="num">0.4M</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:0; font-size:12px; color:var(--text-muted);">Source: press-review sheet.</p>
+      </div>
+    </details>
+
+    <details class="detail">
+      <summary>Events &amp; speaker slots <span class="chev">&#9656;</span></summary>
+      <div class="detail-body">
+        <div class="info"><i class="i" aria-hidden="true">i</i><div><p>Counted per event (ticket), not per attendee. One panel/talk = one speaker slot. Only events that have already taken place count.</p></div></div>
+        <table class="cmp">
+          <thead><tr><th>Event</th><th>Date</th><th>Speaker</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Example conference</td><td>12 Mar</td><td>Name</td><td><span class="tag tag-confirmed">done</span></td></tr>
+            <tr><td>Example summit</td><td>4 Nov</td><td>Name</td><td><span class="tag tag-est">upcoming</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="detail">
+      <summary>Budget &mdash; breakdown <span class="chev">&#9656;</span></summary>
+      <div class="detail-body" id="budget-detail"></div>
+    </details>
+
+    <details class="detail">
+      <summary>Paid partnership &mdash; investment vs. value <span class="chev">&#9656;</span></summary>
+      <div class="detail-body">
+        <table class="cmp">
+          <thead><tr><th>Deliverable</th><th class="num">Value</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Event tickets</td><td class="num">&euro;3,000</td><td><span class="tag tag-confirmed">confirmed</span></td></tr>
+            <tr><td>Sponsored post</td><td class="num">~&euro;1,000</td><td><span class="tag tag-est">estimated</span></td></tr>
+            <tr><td>Banner, newsletter ad</td><td class="num">&ndash;</td><td><span class="tag tag-na">package only</span></td></tr>
+          </tbody>
+        </table>
+        <div class="callout">
+          <div class="kicker">Minimum equivalent value of known items</div>
+          <div class="big">&euro;4,000 <span class="up">&#9650; 1.33&times; the investment</span></div>
+          <div class="fine">on a &euro;3,000 investment &mdash; unpriced deliverables are not counted (conservative floor).</div>
+        </div>
+      </div>
+    </details>
+
+    <details class="detail">
+      <summary>Pipeline tracking &mdash; status <span class="chev">&#9656;</span></summary>
+      <div class="detail-body">
+        <div class="callout">
+          <div class="kicker">Tagging rate, open deals</div>
+          <div class="big">20% <span class="up" style="color:var(--status-warning);">20 of 100 deals</span></div>
+          <div class="fine">Share of open deals with a source channel set. Tracked monthly, no backfill of old deals.</div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <p style="font-size:12px; color:var(--text-muted); text-align:center; margin:8px 0 0;">Marketing Pulse &middot; as of: Jan 1, 2027 &middot; Marketing &amp; Communications</p>
+</div>
+
+<script>
+(function(){
+  // All figures live here, one object per year. Example values only.
+  var DATA = {
+    2026: {
+      pr: { value:2500000, fmt:"2.5M", pubs:20, note:"example" },
+      linkedin: { impressions:30000, followerGrowth:300, followers:1000, posts:60 },
+      website: { visitors:3000, articles:12, pageViews:8000 },
+      events: { participations:20, speakerSlots:8 },
+      newsletter: { openRate:45, issues:10 },
+      contactForms: null,
+      budget: { plan:60000, actual:52000, period:"Full year 2026", context:null,
+        categories:[ {label:"External services", plan:30000, actual:28000}, {label:"Events", plan:20000, actual:18000}, {label:"Print & merchandise", plan:10000, actual:6000} ] },
+      redesign: null
+    },
+    2027: {
+      pr: { value:900000, fmt:"0.9M", pubs:6, note:"Highlights: Example outlet A (1.2M)" },
+      linkedin: { impressions:8000, followerGrowth:80, followers:1080, posts:15, foot:"15 posts · through Mar 31" },
+      website: { visitors:900, pageViews:2400, sessions:1300, articles:null, foot:"Through Mar 31 · methodology in Details",
+        sources:[ ["(direct) / (none)",600], ["google / organic",450], ["linkedin.com / referral",120], ["bing / organic",60], ["newsletter / email",40] ] },
+      events: { speakerSlots:3, participations:6, methodNote:"Highlights: Example conference" },
+      newsletter: { openRate:48, rawOpenRate:62, issues:3, proxyExcluded:true },
+      contactForms: { submissions:10, deals:3, foot:"Details below" },
+      budget: { plan:65000, actual:15000, period:"approved budget · spend through Mar", context:null,
+        categories:[ {label:"External services", plan:32000, actual:8000}, {label:"Events", plan:22000, actual:6000}, {label:"Print & merchandise", plan:11000, actual:1000} ] },
+      redesign: { pages:3, sections:12, files:24, activeWeeks:6, agencyEstimate:{ cost:15000, weeks:52 }, status:"Phase 1 done" }
+    }
+  };
+  var PREV = { 2026: null, 2027: 2026 };
+
+  function fmtEUR(n){ return '€' + n.toLocaleString('en-US', {maximumFractionDigits:0}); }
+  function pct(a,b){ if(!b) return null; return Math.round(((a-b)/b)*100); }
+
+  function trend(curr, prior){
+    var d = pct(curr, prior);
+    if(d===null) return null;
+    var up = d >= 0;
+    return {
+      text: (up ? '&#9650; +' : '&#9660; ') + d + '% vs. prior year',
+      cls: up ? 'up' : 'down'
+    };
+  }
+
+  function tile(opts){
+    var el = document.createElement('div');
+    el.className = 'tile' + (opts.empty ? ' empty' : '');
+    if(opts.empty){
+      el.innerHTML = '<div class="cat">'+opts.cat+'</div><div class="label">'+opts.label+'</div><div class="value">'+opts.value+'</div><div class="foot">'+(opts.foot||'')+'</div>';
+      return el;
+    }
+    var deltaHtml = '';
+    if(opts.deltaText){
+      deltaHtml = '<div class="delta '+(opts.deltaClass||'up')+'">'+opts.deltaText+'</div>';
+    }
+    el.innerHTML =
+      '<div class="cat">'+opts.cat+'</div>'+
+      '<div class="label">'+opts.label+'</div>'+
+      '<div class="value">'+opts.value+'</div>'+
+      deltaHtml+
+      (opts.bar!==undefined ? '<div class="bar"><span style="width:'+opts.bar+'%"></span></div>' : '')+
+      '<div class="secondary">'+opts.secondary+'</div>'+
+      (opts.extra || '')+
+      (opts.foot ? '<div class="foot">'+opts.foot+'</div>' : '');
+    return el;
+  }
+
+  function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+  function sourceBars(rows, total){
+    var max = rows[0][1];
+    return '<div class="srcbars" role="list" aria-label="Top traffic sources by sessions">' +
+      '<div class="cap">Top traffic sources &middot; sessions</div>' +
+      rows.map(function(r){
+        var share = Math.round(r[1]/total*100);
+        var tip = r[0]+': '+r[1].toLocaleString('en-US')+' sessions ('+share+'% of all)';
+        return '<div class="srcbar" role="listitem" title="'+esc(tip)+'">' +
+          '<div class="row"><span class="n">'+esc(r[0])+'</span><b>'+r[1].toLocaleString('en-US')+'</b></div>' +
+          '<div class="track"><span style="width:'+Math.max(1, Math.round(r[1]/max*100))+'%"></span></div></div>';
+      }).join('') + '</div>';
+  }
+
+  function render(year){
+    var d = DATA[year];
+    var prevYear = PREV[year];
+    var p = prevYear ? DATA[prevYear] : null;
+    var tiles = document.getElementById('tiles');
+    tiles.innerHTML = '';
+
+    // 1. PR reach
+    if(d.pr){
+      var prT = p && p.pr ? trend(d.pr.value, p.pr.value) : null;
+      tiles.appendChild(tile({
+        cat:'Awareness', label:'PR reach',
+        value: d.pr.fmt,
+        deltaText: prT ? prT.text : null,
+        deltaClass: prT ? prT.cls : 'up',
+        secondary: d.pr.pubs+' publications',
+        foot: d.pr.note
+      }));
+    } else {
+      tiles.appendChild(tile({empty:true, cat:'Awareness', label:'PR reach', value:'Actuals to follow', foot:'Tracked on an ongoing basis'}));
+    }
+
+    // 2. Events / Speaker
+    if(d.events){
+      var eT = p && p.events ? trend(d.events.speakerSlots, p.events.speakerSlots) : null;
+      tiles.appendChild(tile({
+        cat:'Visibility', label:'Speaker slots',
+        value: d.events.speakerSlots,
+        deltaText: eT ? eT.text : null,
+        deltaClass: eT ? eT.cls : 'up',
+        secondary: d.events.participations!=null ? d.events.participations+' event participations' : (d.events.foot||''),
+        foot: d.events.selfDelivered ? (d.events.selfDelivered+' of which self-delivered') : (d.events.methodNote||'')
+      }));
+    } else {
+      tiles.appendChild(tile({empty:true, cat:'Visibility', label:'Speaker slots', value:'Actuals to follow', foot:'Tracked on an ongoing basis'}));
+    }
+
+    // 3. LinkedIn
+    if(d.linkedin){
+      var liT = p && p.linkedin ? trend(d.linkedin.impressions, p.linkedin.impressions) : null;
+      tiles.appendChild(tile({
+        cat:'Awareness', label:'LinkedIn impressions',
+        value: d.linkedin.impressions.toLocaleString('en-US'),
+        deltaText: liT ? liT.text : null,
+        deltaClass: liT ? liT.cls : 'up',
+        secondary: '+'+d.linkedin.followerGrowth+' followers ('+d.linkedin.followers+' total)',
+        foot: d.linkedin.foot || (d.linkedin.posts+' posts')
+      }));
+    } else {
+      tiles.appendChild(tile({empty:true, cat:'Awareness', label:'LinkedIn impressions', value:'Actuals to follow', foot:'Monthly export not yet backfilled'}));
+    }
+
+    // 4. Newsletter
+    if(d.newsletter){
+      var isFirstYear = !p || !p.newsletter;
+      var nlT = !isFirstYear ? trend(d.newsletter.openRate, p.newsletter.openRate) : null;
+      var nlDelta = null, nlDeltaClass = 'new';
+      if(isFirstYear){
+        nlDelta = '&#9679; new format';
+      } else if(d.newsletter.proxyExcluded && d.newsletter.rawOpenRate!=null){
+        var pts = d.newsletter.rawOpenRate - p.newsletter.openRate;
+        nlDelta = (pts>=0 ? '&#9650; +' : '&#9660; ') + pts + ' pts vs. prior year (raw: '+d.newsletter.rawOpenRate+'% vs. '+p.newsletter.openRate+'%)';
+        nlDeltaClass = pts>=0 ? 'up' : 'down';
+      } else if(nlT){
+        nlDelta = nlT.text;
+        nlDeltaClass = nlT.cls;
+      }
+      var nlFoot = [];
+      if(d.newsletter.pauseNote) nlFoot.push(d.newsletter.pauseNote);
+      tiles.appendChild(tile({
+        cat:'List quality', label:'Newsletter open rate',
+        value: d.newsletter.openRate+'%',
+        deltaText: nlDelta,
+        deltaClass: nlDeltaClass,
+        secondary: d.newsletter.issues+' issues sent',
+        foot: nlFoot.join(' · ')
+      }));
+    } else {
+      tiles.appendChild(tile({empty:true, cat:'List quality', label:'Newsletter open rate', value:'Actuals to follow', foot:''}));
+    }
+
+    // 5. Website
+    if(d.website){
+      var wT = p && p.website ? trend(d.website.visitors, p.website.visitors) : null;
+      tiles.appendChild(tile({
+        cat:'Engagement', label:'Website unique visitors',
+        value: d.website.visitors.toLocaleString('en-US'),
+        deltaText: wT ? wT.text : null,
+        deltaClass: wT ? wT.cls : 'up',
+        secondary: d.website.articles!=null ? d.website.articles+' blog articles published' : d.website.pageViews.toLocaleString('en-US')+' page views · '+d.website.sessions.toLocaleString('en-US')+' sessions',
+        extra: d.website.sources ? sourceBars(d.website.sources, d.website.sessions) : '',
+        foot: d.website.articles!=null ? d.website.pageViews.toLocaleString('en-US')+' total page views' : d.website.foot
+      }));
+    } else {
+      tiles.appendChild(tile({empty:true, cat:'Engagement', label:'Website unique visitors', value:'Actuals to follow', foot:'Live once Google Analytics is connected'}));
+    }
+
+    // 6. Website redesign
+    if(d.redesign){
+      var r = d.redesign;
+      tiles.appendChild(tile({
+        cat:'Delivery', label:'Website redesign',
+        value: r.pages+' pages',
+        deltaText: '&#9679; '+(r.status||''),
+        deltaClass: 'new',
+        secondary: r.sections+' sections ('+r.files+' files, DE+EN)',
+        foot: r.activeWeeks+' active weeks total vs. ~'+r.agencyEstimate.weeks+' wks / '+fmtEUR(r.agencyEstimate.cost)+' agency estimate'
+      }));
+    } else {
+      tiles.appendChild(tile({empty:true, cat:'Delivery', label:'Website redesign', value:'–', foot:'No delivery project this year'}));
+    }
+
+    // 7. Budget
+    var usedPct = Math.round((d.budget.actual/d.budget.plan)*100);
+    var budT = p && p.budget ? trend(d.budget.actual, p.budget.actual) : null;
+    tiles.appendChild(tile({
+      cat:'Efficiency', label:'Budget',
+      value: usedPct+'%',
+      bar: Math.min(usedPct,100),
+      deltaText: budT ? budT.text.replace('vs. prior year','spend vs. prior year') : null,
+      deltaClass: budT ? budT.cls : 'up',
+      secondary: fmtEUR(d.budget.actual)+' of '+fmtEUR(d.budget.plan)+' planned',
+      foot: d.budget.period
+    }));
+
+    // 8. Contact form leads
+    if(d.contactForms){
+      var cfd = d.contactForms;
+      tiles.appendChild(tile({
+        cat:'Sales contribution', label:'Contact form leads',
+        value: cfd.submissions,
+        deltaText: '&#9679; new metric',
+        deltaClass: 'new',
+        secondary: cfd.deals+' of them became deals in the CRM',
+        extra: '<div class="srcbars" role="list" aria-label="Contact form funnel">' +
+          '<div class="cap">From form to deal</div>' +
+          [['Form submissions (GA4)', cfd.submissions], ['Deals tagged in CRM', cfd.deals]].map(function(r){
+            return '<div class="srcbar" role="listitem" title="'+esc(r[0]+': '+r[1])+'"><div class="row"><span class="n">'+esc(r[0])+'</span><b>'+r[1]+'</b></div>' +
+              '<div class="track"><span style="width:'+Math.round(r[1]/cfd.submissions*100)+'%"></span></div></div>';
+          }).join('') + '</div>',
+        foot: cfd.foot
+      }));
+    } else {
+      tiles.appendChild(tile({empty:true, cat:'Sales contribution', label:'Contact form leads', value:'Not tracked yet', foot:'Set up a GA4 form-submit event'}));
+    }
+
+    // Budget detail
+    var bd = document.getElementById('budget-detail');
+    var b = d.budget;
+    var max = Math.max.apply(null, b.categories.map(function(c){ return Math.max(c.plan, c.actual); }));
+    var html = '<div class="callout"><div class="kicker">'+year+' · '+b.period+'</div>' +
+      '<div class="big">'+fmtEUR(b.actual)+' <span class="up" style="color:'+(usedPct>100?'var(--status-warning)':'var(--status-good)')+'">'+usedPct+'% of plan</span></div>' +
+      '<div class="fine">Plan: '+fmtEUR(b.plan)+(b.context ? ' &mdash; '+b.context : '')+'</div></div>';
+    html += '<div class="legend"><span class="key"><span class="swatch plan"></span>Plan</span><span class="key"><span class="swatch actual"></span>Actual</span><span class="key"><span class="swatch over"></span>Actual (over plan)</span></div>';
+    html += '<div class="pairs">' + b.categories.map(function(c){
+      var over = c.actual > c.plan;
+      var planPct = Math.round(c.plan/max*100);
+      var actualPct = Math.round(c.actual/max*100);
+      return '<div class="pair-row"><div class="name">'+c.label+'</div>' +
+        '<div class="pair-bars">' +
+          '<div class="pair-track plan"><span style="width:'+planPct+'%"></span></div>' +
+          '<div class="pair-track actual'+(over?' over':'')+'"><span style="width:'+Math.min(actualPct,100)+'%"></span></div>' +
+        '</div>' +
+        '<div class="amt'+(over?' over':'')+'"><b>'+fmtEUR(c.actual)+'</b> / '+fmtEUR(c.plan)+'</div></div>';
+    }).join('') + '</div>';
+    if(b.omitted){
+      html += '<p style="margin:0; font-size:11px; color:var(--text-muted);">Not charted: '+b.omitted+' (still included in the Budget total above).</p>';
+    }
+    bd.innerHTML = html;
+  }
+
+  var yearsEl = document.getElementById('years');
+  yearsEl.addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-year]');
+    if(!btn) return;
+    yearsEl.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b===btn ? 'true':'false'); });
+    render(btn.getAttribute('data-year'));
+    try{ localStorage.setItem('comms-pulse-year', btn.getAttribute('data-year')); }catch(e){}
+  });
+
+  var startYear = '2027';
+  try{ var saved = localStorage.getItem('comms-pulse-year'); if(saved && DATA[saved]) startYear = saved; }catch(e){}
+  yearsEl.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-year')===startYear ? 'true':'false'); });
+  render(startYear);
+})();
+</script>

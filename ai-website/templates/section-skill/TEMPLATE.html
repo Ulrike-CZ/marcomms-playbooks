@@ -1,0 +1,68 @@
+<!--
+  Section scaffold. Replace every "<slug>" with the section slug and "xx" with the company prefix.
+  Save as: wp-content/ai-sections/<Page>/<slug>.html
+  Prescribes only what is universal: root, inner wrapper, breakpoints, reduced-motion hook,
+  script shell, JSON-LD. Everything else follows the design.
+-->
+<section class="xx-section xx-<slug>" aria-labelledby="xx-<slug>-title">
+<style>
+/* Every selector below MUST descend from .xx-<slug>. No :root, no --xx-* assignments, no @import. */
+
+/* Layout */
+.xx-<slug>__inner {
+  max-width: 1160px; /* replace with the content width measured on the live site */
+  margin: 0 auto;
+  padding: 80px 48px; /* hero: 96px 48px */
+}
+
+/* Typography */
+
+/* Components */
+
+/* Animations (namespaced: @keyframes xx-<slug>-name) */
+
+/* Theme overrides (only where the live theme wins) */
+.xx-<slug> ul, .xx-<slug> ol { list-style: none !important; padding-left: 0 !important; margin: 0 !important; }
+.xx-<slug> li { list-style: none !important; margin: 0 !important; }
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .xx-<slug>__inner { padding: 64px 32px; } /* hero: 72px 32px */
+}
+@media (max-width: 767px) {
+  .xx-<slug>__inner { padding: 40px 20px; } /* hero: 48px 20px */
+}
+
+/* Reduced motion (only if animated)
+@media (prefers-reduced-motion: reduce) {
+  .xx-<slug> *, .xx-<slug> *::before, .xx-<slug> *::after {
+    animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important;
+  }
+}
+*/
+</style>
+
+<div class="xx-<slug>__inner">
+  <!-- Markup here. Required: an element with id="xx-<slug>-title" (usually the <h2>). -->
+</div>
+
+<script>
+(function(){
+  var root = document.querySelector('.xx-<slug>');
+  if (!root) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Section JS here. No globals, no libraries. Delete this block if the section is static.
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "REPLACE_TYPE",
+  "name": "REPLACE_NAME",
+  "description": "REPLACE_DESCRIPTION",
+  "inLanguage": "REPLACE_LANG",
+  "provider": { "@type": "Organization", "name": "REPLACE_COMPANY", "url": "https://REPLACE_DOMAIN" }
+}
+</script>
+</section>
