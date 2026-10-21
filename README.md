@@ -1,4 +1,4 @@
-# Communications Playbooks
+# Marketing & Communications Playbooks
 
 I am Ulrike Czekay, a communications and marketing specialist. For a little over three years I have been the communications and marketing department of a B2B fintech. Not only the head of it. All of it. I build much of my own tooling with AI (Claude Code), without being a developer.
 
