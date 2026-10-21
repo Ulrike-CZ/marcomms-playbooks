@@ -1,6 +1,6 @@
 # Communications Playbooks
 
-I am Ulrike Czekay, a communications and marketing lead. For more than three years I have been the entire communications and marketing function of a B2B fintech, and I build much of my own tooling with AI (Claude Code), without being a developer.
+I am Ulrike Czekay, a communications and marketing specialist. For a little over three years I have been the communications and marketing department of a B2B fintech. Not only the head of it. All of it. I build much of my own tooling with AI (Claude Code), without being a developer.
 
 This repository collects the method behind four of those projects. Each playbook is written so that someone else, an AI agent, or I myself in a new organisation could rebuild the project from scratch: the steps, the rules, the quality checks, the mistakes worth avoiding, and the templates.
 
