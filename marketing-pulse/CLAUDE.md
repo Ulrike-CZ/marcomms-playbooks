@@ -137,6 +137,28 @@ Set up one recurring calendar event, "Dashboard monthly update", on the first we
 - On Windows, set `PYTHONIOENCODING=utf-8` for Python output with special characters.
 - Keep project memory in Claude's memory folder **and** back it up into the repo (`docs/claude-memory/`).
 
+## Handover to a new owner
+
+Learned when the first build was handed over (Nov 2026). The dashboard is not an app you install. It is a set of accesses, two scripts, a local working copy and a monthly routine, and all of it runs on the owner's accounts. Plan the handover early and in four parts:
+
+- **0. Successor prepares the terminal:** terminal basics, Git, Python 3, Claude Code CLI with a company Claude login. Ask early whether they use Mac or Windows and give the matching commands (Terminal, `python3` and the Xcode command line tools on Mac; PowerShell and Git for Windows on Windows).
+- **A. Previous owner transfers ownership:**
+  - the repo into a company Git group, with its history
+  - the cloud project behind the analytics service account: give the successor the basic **Owner** role (a product "Admin" role is not enough) and move billing off any personal or free-trial account
+  - the sheets (or move them to a shared drive)
+  - edit rights on the published dashboard (republishing from another account changes its URL)
+  - the recurring calendar events (the successor recreates them from the step list)
+- **B. Joint setup session (about 1.5–2 h):** the successor clones the repo, creates their **own** analytics and newsletter keys, connects their **own** connectors, and lets Claude read the README and the memory backup. The previous owner only watches. Never set it up for them with your own accesses.
+- **C. First monthly run together.** Afterwards the previous owner revokes their keys and deletes the key files.
+
+Gotchas:
+- Require **Claude Code in the terminal** for the monthly run. Other Claude surfaces handle files, credentials and connectors differently and can produce wrong numbers without an obvious error. Once this is agreed, don't offer alternatives.
+- Company repos often have a **protected `main` branch** and require approvals. The successor then needs at least Developer access plus someone who approves, or Maintainer access. The monthly routine ends with a merge request instead of "commit and push".
+- If the repo becomes a **subfolder of a shared company repo**, keys and exports go into that subfolder, and every path in the user guide changes. Update the guide the same day.
+- Before deleting a personal copy of the repo, check that the company copy is identical and that no local clone holds unpushed changes.
+- Plan for the handover being cut short: if part B or C can't happen together, the user guide must be enough for the successor to do them alone.
+- Write the user guide in the company wiki with a section "Handover: Setup for a New Owner" that follows parts 0–C as checklists.
+
 ## Start here (first session in the new company)
 
 1. Ask which tools are in use: web analytics, newsletter, CRM, project tracker, social channels, press monitoring, budget file. Ask where they live and which claude.ai connectors are available or allowed.

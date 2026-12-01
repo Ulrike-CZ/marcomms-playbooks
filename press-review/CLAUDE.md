@@ -96,6 +96,18 @@ If the new company has n8n, see `N8N-OPTION.md` for a fully server-side flow: Al
 7. **Clipping sheet:** create it from `templates/press-review-sheet.template.csv` (columns plus formula notes). Set the file locale, and write down the reach method on a "Methodik" tab.
 8. **Hand over** before anyone leaves: local scheduled tasks die with the laptop. Document who owns the alerts, the routine, the Slack channel and the sheet.
 
+## Decommissioning & restart
+
+Learned when the monitoring was switched off at the previous company (Dec 2026), because the role was vacated:
+
+- **One end date for all runs:** local task, cloud fallback, weekly report and any extra monitor.
+- **Local Windows task:** give the trigger an end date instead of deleting it.
+- **Cloud routines have no end date.** Add a date check as the first step of each prompt ("from <date>: exit at once, post nothing"), and set a calendar reminder to switch the routines off by hand. Check that the rest of each prompt stayed unchanged.
+- Routines and Google Alerts live in **personal accounts** and disappear when those accounts are closed. Before that, copy every prompt (cloud routines and the local run prompt) and the routine settings (cron schedule in UTC, model, connector tools, built-in tools) into the wiki user guide. Leave the date check out of the documented prompts.
+- If the end date moves forward, don't edit the prompts again: disable the routines (they stay restartable with their prompts intact) and disable the local task.
+- Keep the Slack channels as an archive of past reports.
+- **Restart order:** review the content (people, roles, partners) in the skill **and** in the routine prompts, recreate the alerts and paste the new feed URLs, check the Slack channel IDs, set up the local task, create the cloud routines, test with "Run now" (the fallback must stay silent on a day the local run already posted), then update the user guide.
+
 ## Quality rules (all versions)
 1. Never invent articles. Rather report "no hits".
 2. Every article has a URL.
